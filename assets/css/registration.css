@@ -8,7 +8,9 @@
     padding: 56px 0;
     text-align: center;
     color: #fff;
-    background: linear-gradient(135deg, var(--fc-teal-dark), var(--fc-teal));
+    background:
+        linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.64)),
+        url("../images/hero-meeting.webp") center / cover no-repeat;
 }
 
 .reg-hero .eyebrow {

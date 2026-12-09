@@ -8,7 +8,9 @@
     padding: 80px 0;
     text-align: center;
     color: #fff;
-    background: linear-gradient(135deg, var(--fc-teal-dark), var(--fc-teal));
+    background:
+        linear-gradient(90deg, rgba(7, 63, 67, 0.92), rgba(7, 63, 67, 0.62)),
+        url("../images/hero-learning.webp") center / cover no-repeat;
 }
 
 .eyebrow {

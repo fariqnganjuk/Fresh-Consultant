@@ -444,7 +444,9 @@ body.admin-bar .site-header {
 /* Additional Styles for Homepage and Corporate Pages */
 .hero-section {
     padding: 80px 0;
-    background: linear-gradient(135deg, var(--fc-teal-dark), var(--fc-teal));
+    background:
+        linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
+        url("../images/hero-learning.webp") center / cover no-repeat;
     color: var(--fc-white);
     border-radius: 0 0 24px 24px;
 }
@@ -594,6 +596,19 @@ body.admin-bar .site-header {
     background:
         radial-gradient(circle at 82% 18%, rgba(220, 163, 72, 0.22), transparent 28%),
         linear-gradient(118deg, #073f43 0%, #0b625d 68%, #16766b 100%);
+}
+
+.fc-home-hero::before {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    width: min(48%, 620px);
+    height: 94%;
+    background: url("../images/hero-team.png") center bottom / contain no-repeat;
+    content: "";
+    opacity: 0.88;
+    pointer-events: none;
 }
 
 .fc-home-hero::after {
@@ -977,9 +992,21 @@ body.admin-bar .site-header {
     overflow: hidden;
     padding: clamp(48px, 7vw, 76px) 0;
     color: var(--fc-white);
+    background-color: var(--fc-teal-dark);
+}
+
+.articles-hero,
+.activity-hero {
     background:
-        radial-gradient(circle at 82% 15%, rgba(220, 163, 72, 0.2), transparent 26%),
-        linear-gradient(118deg, #073f43, #0d625d);
+        linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
+        url("../images/hero-learning.webp") center / cover no-repeat;
+}
+
+.about-us-hero,
+.contact-hero {
+    background:
+        linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
+        url("../images/hero-meeting.webp") center / cover no-repeat;
 }
 
 .articles-hero .eyebrow,
@@ -1316,6 +1343,21 @@ body.admin-bar .site-header {
 
     .site-brand__logo {
         max-height: 40px;
+    }
+
+    .fc-home-hero::before {
+        right: -12%;
+        width: 82%;
+        height: 62%;
+        opacity: 0.26;
+    }
+
+    .articles-hero,
+    .activity-hero,
+    .about-us-hero,
+    .contact-hero,
+    .hero-section {
+        background-position: center, 62% center;
     }
 }
 

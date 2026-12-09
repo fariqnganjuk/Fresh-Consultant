@@ -1,216 +1,172 @@
 # Fresh Consultant
 
-Tema WordPress responsif untuk website pelatihan, sertifikasi, artikel, aktivitas, dan pendaftaran Fresh Consultant.
+### Website Pelatihan dan Sertifikasi
+
+Fresh Consultant adalah tema WordPress untuk website penyedia layanan pelatihan dan sertifikasi. Proyek ini dibuat sebagai bagian dari tes teknis Fullstack Website Developer di PT Arena Wisata Mandiri.
+
+Fokus proyek ini adalah menyajikan informasi program dengan rapi, memudahkan pengunjung mencari pelatihan, dan mengelola konten melalui Dashboard WordPress. Website menggunakan konten WordPress yang tersedia; data pendaftaran atau konten website tidak disimpan sebagai mock data di dalam tema.
+
+## Gambaran Proyek
+
+Tema ini menyediakan halaman beranda, katalog dan detail pelatihan, artikel, aktivitas, kontak, serta pendaftaran. PHP mengatur template dan integrasi WordPress; CSS dan JavaScript menangani tampilan responsif dan interaksi halaman.
+
+Desain dikembangkan dengan mengacu pada materi desain yang diberikan untuk tes. Kesesuaian visual akhir tetap perlu dibandingkan kembali dengan semua halaman desain referensi.
+
+## Fitur Website
+
+- **Katalog Pelatihan** — menampilkan program yang dipublikasikan di WordPress.
+- **Detail Pelatihan** — menampilkan informasi program, jadwal, biaya, dan tab detail.
+- **Pencarian, filter, dan pengurutan** — membantu pengunjung menyaring katalog. Istilah kategori, metode, dan lokasi perlu dikelola di Dashboard agar menjadi pilihan filter.
+- **Pendaftaran** — menyediakan formulir bertahap dan formulir pendaftaran cepat.
+- **Artikel dan Aktivitas** — menampilkan konten yang dikelola melalui Dashboard.
+- **Navigasi dinamis** — menu header dan footer dapat diatur melalui Dashboard.
+- **Validasi formulir** — tersedia validasi di browser dan server serta feedback untuk input yang tidak valid.
+- **Responsif** — layout menyesuaikan ukuran layar; tab detail dapat digulir mendatar pada layar kecil.
+- **Animasi ringan** — transisi dan animasi menghormati pengaturan `prefers-reduced-motion`.
 
 ## Teknologi
 
-- WordPress
-- PHP 8+
-- JavaScript
-- CSS responsif
-- Custom Post Types dan taxonomies
-- LocalWP untuk pengembangan lokal
+| Teknologi | Penggunaan |
+|---|---|
+| WordPress | CMS dan pengelolaan konten |
+| PHP | Template tema dan integrasi WordPress |
+| HTML5 | Struktur halaman |
+| CSS3 | Tampilan dan layout responsif |
+| JavaScript | Interaksi menu, filter, tab, dan formulir |
+| MySQL atau MariaDB | Penyimpanan data WordPress |
+| Git dan GitHub | Pengelolaan versi kode |
+| LocalWP | Lingkungan pengembangan lokal |
 
-## Persyaratan
+## Persyaratan Sistem
 
-- WordPress 6.0 atau lebih baru
-- PHP 8.0 atau lebih baru
-- LocalWP atau server WordPress dengan lingkungan lokal
-- Browser modern
+- WordPress 6.0 atau lebih baru.
+- PHP 8.0 atau lebih baru.
+- MySQL atau MariaDB yang mendukung instalasi WordPress.
+- LocalWP atau lingkungan server WordPress.
+- Browser modern.
 
-## Instalasi lokal
+## Instalasi
 
-1. Jalankan LocalWP dan buka instalasi `fresh-consultant`.
-2. Aktifkan tema dari **Appearance > Themes**.
-3. Pastikan folder tema aktif adalah:
-   `app/public/wp-content/themes/fresh-consultant`
-4. Buka **Settings > Permalinks** dan pilih struktur permalink, lalu simpan sekali.
-5. Selesaikan konfigurasi halaman dan menu sebagaimana dijelaskan di bawah.
+### Menggunakan LocalWP yang sudah ada
 
-## Lokasi sumber kode
+1. Jalankan situs Fresh Consultant di LocalWP.
+2. Buka folder tema yang menjadi source code:
 
-Folder tema ini adalah satu-satunya source code tema:
+   ```text
+   app/public/wp-content/themes/fresh-consultant/
+   ```
 
-`C:\Users\user\Local Sites\fresh-consultant\app\public\wp-content\themes\fresh-consultant`
+3. Buka folder tersebut di VS Code. Edit tema di folder ini agar perubahan dibaca instalasi WordPress yang sedang berjalan. Jangan membuat salinan tema kedua untuk diedit.
+4. Buka situs lokal: `http://localhost:10010/`.
+5. Untuk Dashboard, buka `http://localhost:10010/wp-admin/`.
 
-Jangan mengedit tema hasil duplikasi atau salinan. Perubahan PHP, CSS, JavaScript, dan template dilakukan melalui VS Code pada folder tersebut.
+### Memasang di instalasi WordPress baru
 
-## Penggunaan Dashboard
+Clone repository ke dalam folder `wp-content/themes/` instalasi WordPress:
 
-### Halaman
+```bash
+git clone https://github.com/fariqnganjuk/Fresh-Consultant.git fresh-consultant
+```
 
-Kelola Beranda, Tentang Kami, Pelatihan, Artikel, Aktivitas, Kontak, dan Pendaftaran pada **Pages**. Isi konten website melalui editor WordPress, bukan hardcoded PHP.
+Setelah itu:
 
-### Pelatihan
+1. Masuk ke Dashboard WordPress.
+2. Buka **Appearance → Themes**, lalu aktifkan **Fresh Consultant**.
+3. Buka **Settings → Permalinks**, pilih **Post name**, lalu simpan.
+4. Tetapkan halaman Beranda dan buat menu di Dashboard sesuai kebutuhan situs.
 
-Kelola program pada menu **Pelatihan**. Gunakan field jadwal, durasi, lokasi, harga, kuota, modul, persyaratan, fasilitas, serta unggahan featured image dari editor dan meta box tema.
+## Mengelola Konten
 
-Taxonomy pelatihan tersedia untuk:
+- **Halaman** seperti Beranda, Tentang Kami, dan Kontak dikelola dari menu **Pages**.
+- **Artikel** dikelola dari menu **Posts**.
+- **Pelatihan** dikelola dari menu **Pelatihan**. Isi informasi program melalui editor dan field tema, lalu tetapkan taxonomy yang sesuai.
+- **Kategori, metode, lokasi, dan status sertifikasi** dikelola pada bagian taxonomy Pelatihan. Tambahkan istilah yang benar sebelum menggunakannya sebagai filter.
+- **Aktivitas** dikelola dari menu **Aktivitas**.
+- **Menu website** diatur melalui **Appearance → Menus**, lalu hubungkan dengan lokasi Primary Menu atau Footer Menu.
+- Form pendaftaran dan pesan kontak ditangani oleh tema dan disimpan sebagai data WordPress privat. Form sukses belum dikirim dalam pengujian audit ini agar tidak membuat record uji.
 
-- Sertifikasi
-- Kategori
-- Metode
-- Lokasi
+Terbitkan konten hanya jika sudah siap tampil untuk pengunjung. Gunakan gambar unggulan yang sesuai untuk menghindari tampilan placeholder.
 
-Tambahkan istilah taxonomy sebelum menetapkannya pada pelatihan agar pilihan filter dapat digunakan.
+## Struktur Folder
 
-### Artikel dan Aktivitas
+```text
+fresh-consultant/
+├── assets/
+│   ├── css/
+│   │   ├── detail.css
+│   │   ├── listing.css
+│   │   ├── main.css
+│   │   └── registration.css
+│   └── js/
+│       ├── detail.js
+│       ├── listing.js
+│       ├── main.js
+│       └── registration.js
+├── inc/
+│   ├── archive-filters.php
+│   ├── contact-handler.php
+│   ├── helpers.php
+│   ├── meta-boxes.php
+│   ├── post-types.php
+│   └── registration-handler.php
+├── template-parts/
+│   └── card-pelatihan.php
+├── archive-pelatihan.php
+├── front-page.php
+├── functions.php
+├── header.php
+├── footer.php
+├── index.php
+├── page-*.php
+├── single-pelatihan.php
+├── style.css
+├── DEVELOPMENT.md
+└── README.md
+```
 
-Kelola artikel melalui **Posts** dan aktivitas melalui menu **Aktivitas**. Gunakan status *Publish* hanya untuk konten yang siap tampil publik. Gunakan featured image agar kartu dan halaman detail memiliki visual yang konsisten.
+## Pengujian
 
-### Menu
+Berikut status berdasarkan pengujian yang sudah dilakukan. **PARTIAL** berarti sebagian alur diuji, bukan berarti seluruh fiturnya sudah lulus.
 
-Buat atau edit menu di **Appearance > Menus**. Tambahkan tautan pada lokasi menu **Primary Menu** untuk header dan **Footer Menu** untuk footer.
+| Skenario | Status | Bukti atau batasan |
+|---|---|---|
+| Tema aktif dan route WordPress | PASS | Tema Fresh Consultant aktif; Beranda, katalog, dan detail Pelatihan merespons HTTP 200. |
+| Navigasi desktop dan mobile | PASS | Menu desktop, buka/tutup menu mobile, dan tombol Escape pernah diuji. |
+| Pencarian dan filter katalog | PARTIAL | Pencarian katalog dan filter sertifikasi diuji; filter kategori, metode, dan lokasi perlu istilah serta pengujian lanjut. |
+| Tab detail Pelatihan | PASS | Tab detail, termasuk Modul, pernah diuji. |
+| Layout mobile detail Pelatihan | PARTIAL | CSS overflow sudah diperbaiki dan halaman diperiksa lagi; verifikasi pada perangkat fisik tetap disarankan. |
+| Pendaftaran bertahap | PARTIAL | Alur sampai ringkasan diuji; pengiriman sukses tidak dilakukan agar tidak menambah data uji. |
+| Form Kontak | PARTIAL | Validasi input tidak valid diuji; pengiriman sukses belum diuji. |
+| Sintaks PHP | PARTIAL | `functions.php` dan `inc/post-types.php` lolos pemeriksaan sintaks; semua file PHP belum diperiksa ulang satu per satu. |
+| Kesesuaian semua halaman dengan desain referensi | NOT TESTED | Semua halaman belum diverifikasi ulang berdampingan dengan seluruh desain pada ukuran desktop, tablet, dan mobile. |
 
-### Formulir
+WordPress 7.1.5 terdeteksi pada lingkungan lokal saat audit dan tema aktif di sana. Ini bukan pengganti pengujian kompatibilitas pada semua versi WordPress yang didukung.
 
-Pendaftaran dan pesan kontak disimpan sebagai data WordPress melalui CPT privat/admin-only. Catatan dan data peserta dapat ditinjau pada menu administrasi yang tersedia.
+## Penggunaan AI
 
-## Struktur folder
+AI digunakan sebagai alat bantu selama pengerjaan, bukan untuk menggantikan pemahaman atau tanggung jawab developer. Perkiraan pembagian kontribusi proses adalah **60% developer dan 40% AI**. Angka ini perkiraan peran, bukan perhitungan baris kode.
 
-- `front-page.php` — halaman Beranda
-- `archive-pelatihan.php` — katalog Pelatihan
-- `single-pelatihan.php` — detail Pelatihan
-- `assets/css/` — stylesheet modular
-- `assets/js/` — JavaScript interaksi
-- `inc/` — CPT, taxonomy, meta, filter, dan handler form
-- `template-parts/` — komponen kartu dan bagian reuse
-- `DEVELOPMENT.md` — workflow sinkronisasi LocalWP
+### Bagian yang saya kerjakan sebagai developer
 
-## Fitur
-
-- Template hierarki WordPress
-- Katalog Pelatihan dengan pencarian, filter, dan pengurutan
-- Taxonomy kategori, metode, lokasi, dan sertifikasi
-- Form pendaftaran bertahap
-- Validasi sisi browser dan server
-- Nonce untuk form
-- Penyimpanan data ke WordPress
-- Navigasi desktop/mobile
-- Tab detail Pelatihan
-- Notifikasi sukses/gagal
-- Transisi animasi dan dukungan `prefers-reduced-motion`
-- Layout responsif
-
-## Kontribusi dan penggunaan AI
-
-Saya memakai AI sebagai teman bantu saat mengerjakan proyek ini.
-
-### Bagian yang saya kerjakan
-
-- Memahami kebutuhan tes dan menentukan tujuan website.
-- Menjelaskan kondisi proyek WordPress dan LocalWP yang sudah ada.
-- Memberi arahan tampilan dan menyampaikan bagian yang menurut saya perlu diperbaiki.
-- Menentukan prioritas: audit dulu, jaga data yang ada, lalu perbaiki bagian yang bermasalah.
-- Memilih dan menyetujui perubahan yang sesuai dengan kebutuhan proyek.
-- Bertanggung jawab memahami hasil akhir dan mengecek website sebelum menyerahkannya.
+- Memahami kebutuhan tes dan menjelaskan tujuan proyek.
+- Memberi konteks tentang website, WordPress, LocalWP, serta masalah yang terlihat.
+- Memberi arahan desain dan memilih bagian yang perlu diprioritaskan.
+- Menentukan batasan pengerjaan, termasuk menjaga data website.
+- Meninjau usulan perubahan dan bertanggung jawab memahami serta memeriksa hasil sebelum diserahkan.
 
 ### Bagian yang dibantu AI
 
-- Membantu membaca dan mengaudit kode yang sudah ada.
-- Memberi usulan solusi, lalu membantu menulis atau memperbaiki beberapa bagian kode.
-- Membantu membuat dokumentasi dan merapikan penjelasan teknis.
-- Membantu menjalankan pemeriksaan teknis serta mencari penyebab masalah.
+- Membantu membaca dan mengaudit struktur kode.
+- Mengusulkan solusi dan membantu menulis atau memperbaiki beberapa bagian kode.
+- Membantu menyusun README dan dokumentasi.
+- Membantu menganalisis masalah serta menjalankan pemeriksaan teknis melalui alat.
 
-Jadi, AI membantu mempercepat pekerjaan teknis, tetapi keputusan tentang kebutuhan dan arah proyek tetap dari saya.
+AI ikut membantu implementasi dan pemeriksaan teknis. Karena itu saya tidak mengklaim bahwa seluruh kode ditulis manual oleh saya. Saya perlu memahami perubahan, mengulang pengujian yang relevan sendiri, dan menjelaskan keputusan teknisnya saat diminta.
 
-## Workflow GitHub
+## Repository
 
-Repository tugas Fresh Consultant:
+Kode tema tersedia di [GitHub — Fresh Consultant](https://github.com/fariqnganjuk/Fresh-Consultant). Perubahan berikutnya sebaiknya dibuat dalam commit kecil yang menjelaskan pekerjaan sebenarnya. Periksa file yang akan di-commit dan jangan unggah database, kredensial, file `wp-config.php`, atau data pribadi.
 
-**https://github.com/fariqnganjuk/Fresh-Consultant**
+---
 
-Sebelum mengirim perubahan, buka terminal VS Code di folder tema ini lalu periksa repository yang sedang aktif:
-
-   ```bash
-   git rev-parse --show-toplevel
-   git remote -v
-   git status --short
-   ```
-
-Saat panduan ini ditulis, folder tema masih berada di dalam repository induk `C:\Users\user` yang remote-nya `fariqnganjuk/be-marketplace`. **Jangan push dari repository induk itu.** Kalau `git rev-parse --show-toplevel` tidak menunjukkan folder tema dan remote bukan URL Fresh Consultant di atas, siapkan repository khusus dari terminal yang sedang berada di folder tema:
-
-   ```bash
-   git init -b main
-   git remote add origin https://github.com/fariqnganjuk/Fresh-Consultant.git
-   git rev-parse --show-toplevel
-   git remote -v
-   ```
-
-Jalankan `git init` hanya jika folder tema belum punya repository Git sendiri. Pastikan root yang tampil adalah folder tema ini dan `origin` menunjuk ke repository Fresh Consultant sebelum melanjutkan. Jika repository GitHub sudah berisi commit atau file, sinkronkan dan periksa riwayatnya terlebih dahulu; jangan menimpa riwayat dengan force push.
-
-**Kalau repository GitHub masih kosong**, unggah dulu seluruh source tema yang sudah diperiksa sebagai commit awal. Jangan hanya mengirim beberapa file karena repository akan belum lengkap:
-
-   ```bash
-   git add .
-   git diff --cached --name-only
-   git diff --cached --check
-   git commit -m "Add Fresh Consultant theme"
-   git push -u origin main
-   ```
-
-Pastikan daftar file tidak berisi database, kredensial, file `wp-config.php`, dump database, file environment, atau data pribadi. Kalau repository sudah punya source tema, jangan membuat commit awal duplikat; lanjutkan dengan branch fitur dan hanya commit perubahan yang memang baru.
-
-Untuk perubahan lanjutan, buat satu branch:
-
-   ```bash
-   git switch -c feature/theme-audit-fixes
-   ```
-
-Lalu pisahkan perubahan berdasarkan bagian kerja. Sebelum tiap commit, jalankan `git status --short`, stage hanya file terkait, dan cek hasil stage dengan `git diff --cached --name-only` serta `git diff --cached --check`.
-
-**Tahap 1 — taxonomy katalog pelatihan**
-
-   ```bash
-   git add functions.php inc/post-types.php
-   git diff --cached --name-only
-   git diff --cached --check
-   git commit -m "Add training catalog taxonomies"
-   ```
-
-**Tahap 2 — responsif dan animasi**
-
-   ```bash
-   git add assets/css/detail.css assets/css/main.css style.css
-   git diff --cached --name-only
-   git diff --cached --check
-   git commit -m "Improve training detail responsiveness"
-   ```
-
-**Tahap 3 — dokumentasi**
-
-   ```bash
-   git add README.md
-   git diff --cached --name-only
-   git diff --cached --check
-   git commit -m "Document project and development workflow"
-   ```
-
-Kalau ingin mengirim progres setelah tahap pertama, push branch:
-
-   ```bash
-   git push -u origin feature/theme-audit-fixes
-   ```
-
-Setelah commit tahap berikutnya, kirim pembaruannya ke branch yang sama:
-
-   ```bash
-   git push
-   ```
-
-Dengan cara ini, GitHub menampilkan progres melalui commit-commit yang jelas. Tidak perlu membuat commit palsu atau mengaku pekerjaan dilakukan pada waktu yang berbeda. Sebelum push, pastikan file yang akan dikirim hanya source code dan dokumentasi tema—jangan sertakan database LocalWP, kredensial, file `wp-config.php`, dump database, file environment, atau data pribadi. Setelah selesai, bagikan repository atau pull request sesuai instruksi HR.
-
-## Sinkronisasi CSS dan JavaScript
-
-- Semua aset lokal dimuat lewat `wp_enqueue_style()` atau `wp_enqueue_script()`.
-- Versi aset menggunakan `filemtime()`.
-- Setelah mengubah CSS/JS, lakukan hard refresh atau gunakan browser dengan cache kosong.
-- `wp_head()` ada pada header dan `wp_footer()` ada pada footer.
-
-## Pengujian lokal
-
-1. Jalankan situs melalui LocalWP.
-2. Buka `http://localhost:10010/`.
-3. Uji viewport desktop, tablet, dan mobile.
-4. Periksa menu, dropdown, pencarian, filter, tab, formulir, dan notifikasi.
-5. Gunakan DevTools untuk memeriksa Console dan Network; pastikan tidak ada 404 atau error JavaScript.
+Dikembangkan sebagai bagian dari tes teknis Fullstack Website Developer di PT Arena Wisata Mandiri.

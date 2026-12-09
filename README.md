@@ -24,7 +24,7 @@ Desain dikembangkan dengan mengacu pada materi desain yang diberikan untuk tes. 
 - **Responsif** — layout menyesuaikan ukuran layar; tab detail dapat digulir mendatar pada layar kecil.
 - **Animasi ringan** — transisi dan animasi menghormati pengaturan `prefers-reduced-motion`.
 
-Hero Beranda memakai gambar tim sebagai elemen visual, sedangkan hero halaman lain memakai foto rapat atau belajar dengan lapisan warna agar teks tetap terbaca. Gambar detail tiap program tetap mengikuti featured image yang diatur di Dashboard.
+Hero Beranda memakai gambar tim sebagai elemen visual. Hero katalog memakai foto area kerja, halaman Aktivitas dan detail Pelatihan memakai foto petugas K3, artikel dan pendaftaran memakai foto belajar, sedangkan Tentang dan Kontak memakai foto rapat. Lapisan warna membantu menjaga teks tetap terbaca. Featured image program tetap ditampilkan di halaman detail.
 
 ## Teknologi
 
@@ -102,7 +102,9 @@ fresh-consultant/
 │   ├── images/
 │   │   ├── hero-learning.webp
 │   │   ├── hero-meeting.webp
-│   │   └── hero-team.png
+│   │   ├── hero-safety.jpg
+│   │   ├── hero-team.png
+│   │   └── hero-warehouse.webp
 │   └── js/
 │       ├── detail.js
 │       ├── listing.js

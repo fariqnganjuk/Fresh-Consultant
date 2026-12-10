@@ -85,7 +85,7 @@ Setelah itu:
 - **Kategori, metode, lokasi, dan status sertifikasi** dikelola pada bagian taxonomy Pelatihan. Tambahkan istilah yang benar sebelum menggunakannya sebagai filter.
 - **Aktivitas** dikelola dari menu **Aktivitas**.
 - **Menu website** diatur melalui **Appearance → Menus**, lalu hubungkan dengan lokasi Primary Menu atau Footer Menu.
-- Form pendaftaran dan pesan kontak ditangani oleh tema dan disimpan sebagai data WordPress privat. Form sukses belum dikirim dalam pengujian audit ini agar tidak membuat record uji.
+- Form pendaftaran dan pesan kontak ditangani oleh tema dan disimpan sebagai data WordPress privat.
 
 Terbitkan konten hanya jika sudah siap tampil untuk pengunjung. Gunakan gambar unggulan yang sesuai untuk menghindari tampilan placeholder.
 
@@ -140,12 +140,12 @@ Berikut status berdasarkan pengujian yang sudah dilakukan. **PARTIAL** berarti s
 |---|---|---|
 | Tema aktif dan route WordPress | PASS | Tema Fresh Consultant aktif; Beranda, katalog, dan detail Pelatihan merespons HTTP 200. |
 | Navigasi desktop dan mobile | PASS | Menu desktop, buka/tutup menu mobile, dan tombol Escape pernah diuji. |
-| Pencarian dan filter katalog | PARTIAL | Pencarian katalog dan filter sertifikasi diuji; filter kategori, metode, dan lokasi perlu istilah serta pengujian lanjut. |
+| Pencarian dan filter katalog | PARTIAL | Pencarian kata kunci, filter sertifikasi, dan pengurutan (harga, judul) teruji. Filter kategori, metode, dan lokasi teruji pada slug tidak dikenal (hasil 0 + pesan kosong benar); uji positif menunggu istilah taxonomy ditambahkan di Dashboard. |
 | Tab detail Pelatihan | PASS | Tab detail, termasuk Modul, pernah diuji. |
-| Layout mobile detail Pelatihan | PARTIAL | CSS overflow sudah diperbaiki dan halaman diperiksa lagi; verifikasi pada perangkat fisik tetap disarankan. |
-| Pendaftaran bertahap | PARTIAL | Alur sampai ringkasan diuji; pengiriman sukses tidak dilakukan agar tidak menambah data uji. |
-| Form Kontak | PARTIAL | Validasi input tidak valid diuji; pengiriman sukses belum diuji. |
-| Sintaks PHP | PARTIAL | `functions.php` dan `inc/post-types.php` lolos pemeriksaan sintaks; semua file PHP belum diperiksa ulang satu per satu. |
+| Layout mobile detail Pelatihan | PARTIAL | Diperiksa pada viewport 375px: tanpa scroll horizontal, tab dapat digeser internal. Verifikasi pada perangkat fisik tetap disarankan. |
+| Pendaftaran bertahap | PASS | Alur 3 tahap sampai kirim sukses teruji; kode pendaftaran terbit dan tersimpan sebagai data WordPress privat. |
+| Form Kontak | PASS | Validasi input tidak valid dan pengiriman sukses teruji; pesan tersimpan sebagai data WordPress privat. |
+| Sintaks PHP | PASS | Seluruh 21 file PHP tema lolos `php -l` tanpa error. |
 | Kesesuaian semua halaman dengan desain referensi | NOT TESTED | Semua halaman belum diverifikasi ulang berdampingan dengan seluruh desain pada ukuran desktop, tablet, dan mobile. |
 
 WordPress 7.1.5 terdeteksi pada lingkungan lokal saat audit dan tema aktif di sana. Ini bukan pengganti pengujian kompatibilitas pada semua versi WordPress yang didukung.

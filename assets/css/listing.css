@@ -5,12 +5,19 @@
 }
 
 .training-hero {
+    min-height: clamp(440px, 42vw, 640px);
+    display: flex;
+    align-items: center;
     padding: 80px 0;
     text-align: center;
     color: #fff;
     background:
         linear-gradient(90deg, rgba(7, 63, 67, 0.92), rgba(7, 63, 67, 0.62)),
-        url("../images/hero-warehouse.webp") center / cover no-repeat;
+        url("../images/hero-warehouse.webp") center 30% / cover no-repeat;
+}
+
+.training-hero .container {
+    width: 100%;
 }
 
 .eyebrow {

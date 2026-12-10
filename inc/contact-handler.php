@@ -99,6 +99,8 @@ function fresh_consultant_contact_form_shortcode() {
     ob_start();
     
     $status = isset($_GET['contact_status']) ? sanitize_key($_GET['contact_status']) : '';
+    $has_validation_error = ($status === 'validation_error');
+    $invalid_attrs = $has_validation_error ? ' aria-invalid="true" aria-describedby="contact-form-error"' : '';
     ?>
     <div class="contact-form-wrap">
         <?php if ($status === 'success'): ?>
@@ -106,7 +108,7 @@ function fresh_consultant_contact_form_shortcode() {
                 <p><?php esc_html_e('Pesan Anda berhasil dikirim! Tim kami akan segera menghubungi Anda.', 'fresh-consultant'); ?></p>
             </div>
         <?php elseif ($status === 'validation_error'): ?>
-            <div class="reg-alert reg-alert--error" role="alert">
+            <div class="reg-alert reg-alert--error" role="alert" id="contact-form-error">
                 <p><?php esc_html_e('Mohon lengkapi nama, alamat email yang valid, dan pesan Anda.', 'fresh-consultant'); ?></p>
             </div>
         <?php elseif ($status !== ''): ?>
@@ -115,41 +117,59 @@ function fresh_consultant_contact_form_shortcode() {
             </div>
         <?php endif; ?>
 
-        <form class="sidebar-reg-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <form class="sidebar-reg-form contact-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <?php wp_nonce_field('fresh_consultant_contact_action', 'fresh_consultant_contact_nonce'); ?>
             <input type="hidden" name="action" value="fresh_consultant_contact">
             <input type="hidden" name="redirect_to" value="<?php echo esc_url(home_url('/kontak/')); ?>">
 
-            <div class="form-group">
-                <label for="contact-nama"><?php esc_html_e('Nama Lengkap', 'fresh-consultant'); ?> <span class="req">*</span></label>
-                <input id="contact-nama" type="text" name="contact_nama" required placeholder="<?php esc_attr_e('Nama Anda', 'fresh-consultant'); ?>">
+            <div class="contact-form__row">
+                <div class="form-group">
+                    <label for="contact-nama"><?php esc_html_e('Nama Lengkap', 'fresh-consultant'); ?> <span class="req">*</span></label>
+                    <input id="contact-nama" type="text" name="contact_nama" required placeholder="<?php esc_attr_e('Nama Anda', 'fresh-consultant'); ?>"<?php echo $invalid_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute string, no user input. ?>>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email"><?php esc_html_e('Email', 'fresh-consultant'); ?> <span class="req">*</span></label>
+                    <input id="contact-email" type="email" name="contact_email" required placeholder="nama@email.com"<?php echo $invalid_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute string, no user input. ?>>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="contact-email"><?php esc_html_e('Email', 'fresh-consultant'); ?> <span class="req">*</span></label>
-                <input id="contact-email" type="email" name="contact_email" required placeholder="nama@email.com">
-            </div>
+            <div class="contact-form__row">
+                <div class="form-group">
+                    <label for="contact-telepon"><?php esc_html_e('No. Telepon / WhatsApp', 'fresh-consultant'); ?></label>
+                    <input id="contact-telepon" type="tel" name="contact_telepon" placeholder="08xxxxxxxxxx">
+                </div>
 
-            <div class="form-group">
-                <label for="contact-telepon"><?php esc_html_e('No. Telepon / WhatsApp', 'fresh-consultant'); ?></label>
-                <input id="contact-telepon" type="tel" name="contact_telepon" placeholder="08xxxxxxxxxx">
-            </div>
-
-            <div class="form-group">
-                <label for="contact-subjek"><?php esc_html_e('Subjek', 'fresh-consultant'); ?></label>
-                <input id="contact-subjek" type="text" name="contact_subjek" placeholder="<?php esc_attr_e('Perihal pesan...', 'fresh-consultant'); ?>">
+                <div class="form-group">
+                    <label for="contact-subjek"><?php esc_html_e('Subjek', 'fresh-consultant'); ?></label>
+                    <input id="contact-subjek" type="text" name="contact_subjek" placeholder="<?php esc_attr_e('Perihal pesan...', 'fresh-consultant'); ?>">
+                </div>
             </div>
 
             <div class="form-group">
                 <label for="contact-pesan"><?php esc_html_e('Pesan', 'fresh-consultant'); ?> <span class="req">*</span></label>
-                <textarea id="contact-pesan" name="contact_pesan" rows="4" required placeholder="<?php esc_attr_e('Tuliskan pesan atau pertanyaan Anda...', 'fresh-consultant'); ?>"></textarea>
+                <textarea id="contact-pesan" name="contact_pesan" rows="5" required placeholder="<?php esc_attr_e('Tuliskan pesan atau pertanyaan Anda...', 'fresh-consultant'); ?>"<?php echo $invalid_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute string, no user input. ?>></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">
+            <button type="submit" class="btn btn-primary contact-form__submit" data-submit-label="<?php esc_attr_e('Kirim Pesan', 'fresh-consultant'); ?>">
                 <?php esc_html_e('Kirim Pesan', 'fresh-consultant'); ?>
             </button>
         </form>
     </div>
+    <script>
+    (function () {
+        var form = document.querySelector('.contact-form');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+            var btn = form.querySelector('.contact-form__submit');
+            if (!btn || btn.disabled) return;
+            btn.disabled = true;
+            btn.textContent = btn.getAttribute('data-submit-label') || btn.textContent;
+            btn.classList.add('is-loading');
+            btn.setAttribute('aria-busy', 'true');
+        });
+    })();
+    </script>
     <?php
     return ob_get_clean();
 }

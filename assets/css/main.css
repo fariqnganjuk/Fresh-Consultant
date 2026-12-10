@@ -443,10 +443,13 @@ body.admin-bar .site-header {
 
 /* Additional Styles for Homepage and Corporate Pages */
 .hero-section {
+    min-height: clamp(420px, 42vw, 640px);
+    display: flex;
+    align-items: center;
     padding: 80px 0;
     background:
         linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
-        url("../images/hero-warehouse.webp") center / cover no-repeat;
+        url("../images/hero-warehouse.webp") center 30% / cover no-repeat;
     color: var(--fc-white);
     border-radius: 0 0 24px 24px;
 }
@@ -600,7 +603,7 @@ body.admin-bar .site-header {
 
 .fc-home-hero::before {
     position: absolute;
-    right: 0;
+    right: 32px;
     bottom: 0;
     z-index: 0;
     width: min(48%, 620px);
@@ -627,9 +630,13 @@ body.admin-bar .site-header {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: clamp(36px, 7vw, 96px);
+}
+
+.fc-home-hero__copy {
+    max-width: 640px;
 }
 
 .fc-home-kicker,
@@ -990,7 +997,10 @@ body.admin-bar .site-header {
 .contact-hero {
     position: relative;
     overflow: hidden;
-    padding: clamp(48px, 7vw, 76px) 0;
+    min-height: clamp(420px, 42vw, 640px);
+    display: flex;
+    align-items: center;
+    padding: clamp(56px, 7vw, 88px) 0;
     color: var(--fc-white);
     background-color: var(--fc-teal-dark);
 }
@@ -998,20 +1008,20 @@ body.admin-bar .site-header {
 .articles-hero {
     background:
         linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
-        url("../images/hero-learning.webp") center / cover no-repeat;
+        url("../images/hero-learning.webp") center 30% / cover no-repeat;
 }
 
 .activity-hero {
     background:
         linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
-        url("../images/hero-safety.jpg") center / cover no-repeat;
+        url("../images/hero-safety.jpg") center 45% / cover no-repeat;
 }
 
 .about-us-hero,
 .contact-hero {
     background:
         linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
-        url("../images/hero-meeting.webp") center / cover no-repeat;
+        url("../images/hero-meeting.webp") 38% 30% / cover no-repeat;
 }
 
 .articles-hero .eyebrow,
@@ -1260,6 +1270,217 @@ body.admin-bar .site-header {
     box-shadow: none;
 }
 
+/* Contact page */
+.contact-page .contact-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(420px, 42vw, 640px);
+    padding: clamp(56px, 7vw, 88px) 0;
+    background:
+        linear-gradient(90deg, rgba(7, 63, 67, 0.92) 0%, rgba(7, 63, 67, 0.55) 55%, rgba(7, 63, 67, 0.18) 100%),
+        url("../images/hero-team-wide.webp") center 30% / cover no-repeat;
+}
+
+.contact-page .contact-hero__inner {
+    width: min(1160px, calc(100% - 40px));
+}
+
+.contact-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #dce9e5;
+}
+
+.contact-breadcrumb a {
+    color: #e9bd78;
+    text-decoration: none;
+}
+
+.contact-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.contact-page .contact-hero h1 {
+    margin: 0 0 12px;
+}
+
+.contact-page .contact-hero p {
+    max-width: 560px;
+}
+
+.contact-page .contact-content {
+    padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 88px);
+}
+
+.contact-page .contact-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: clamp(20px, 3vw, 32px);
+}
+
+.contact-page .contact-info,
+.contact-page .contact-form-container {
+    height: 100%;
+    padding: clamp(24px, 4vw, 40px);
+    border-radius: 16px;
+}
+
+.contact-page .contact-info h2,
+.contact-page .contact-form-container h2 {
+    margin: 0 0 12px;
+    color: var(--fc-teal-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.contact-page .contact-info__description > :first-child {
+    margin-top: 0;
+}
+
+.contact-page .contact-info__description > :last-child {
+    margin-bottom: 0;
+}
+
+.contact-tips {
+    margin-top: 26px;
+    padding: 20px;
+    border: 1px solid var(--fc-border);
+    border-radius: 12px;
+    background: #fbf8f1;
+}
+
+.contact-tips h3 {
+    margin: 0 0 12px;
+    color: var(--fc-teal-dark);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.contact-tips ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--fc-muted);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.contact-form__subtitle {
+    margin: 0 0 22px;
+    color: var(--fc-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.contact-form__privacy {
+    margin: 16px 0 0;
+    color: var(--fc-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.contact-page .contact-form {
+    display: grid;
+    gap: 18px;
+}
+
+.contact-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.contact-page .contact-form .form-group {
+    gap: 7px;
+}
+
+.contact-page .contact-form .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact-page .contact-form input,
+.contact-page .contact-form textarea {
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.contact-page .contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-page .contact-form input:focus,
+.contact-page .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--fc-teal);
+    box-shadow: 0 0 0 3px rgba(8, 125, 120, 0.14);
+}
+
+.contact-page .contact-form input[aria-invalid="true"],
+.contact-page .contact-form textarea[aria-invalid="true"] {
+    border-color: #c0392b;
+    background: #fff9f9;
+}
+
+.contact-form__submit {
+    justify-self: start;
+    min-height: 48px;
+    padding: 12px 32px;
+}
+
+.contact-form__submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.contact-form__submit.is-loading::after {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(24, 51, 55, 0.35);
+    border-top-color: #183337;
+    border-radius: 50%;
+    content: "";
+    animation: fc-spin 0.7s linear infinite;
+}
+
+@keyframes fc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 900px) {
+    .contact-page .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-form__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form__submit {
+        width: 100%;
+    }
+
+    .contact-page .contact-hero {
+        min-height: 280px;
+        background-position: center, 68% 30%;
+    }
+}
+
 @media (max-width: 900px) {
     .fc-home-hero__grid {
         grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
@@ -1362,7 +1583,7 @@ body.admin-bar .site-header {
     .about-us-hero,
     .contact-hero,
     .hero-section {
-        background-position: center, 62% center;
+        background-position: center, 62% 30%;
     }
 }
 

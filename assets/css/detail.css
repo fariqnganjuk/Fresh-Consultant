@@ -8,7 +8,7 @@
     padding: 40px 0 56px;
     background:
         linear-gradient(90deg, rgba(7, 63, 67, 0.94), rgba(7, 63, 67, 0.62)),
-        url("../images/hero-safety.jpg") center / cover no-repeat;
+        url("../images/hero-safety.jpg") center 45% / cover no-repeat;
     color: #fff;
 }
 
